@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" xml:lang="th" role="img" aria-labelledby="title desc">
+<title id="title">แผนการจัดการสีหน้าจอ</title>
+<desc id="desc">แผนระยะที่ 1 ส่งคำสั่งผ่าน session D-Bus ไปยัง Mutter 42.9 ที่จัดการ DRM/KMS เพียงจุดเดียว รักษา calibration และ Night Light และปรับ saturation ผ่าน CTM ตาม CRTC พร้อมตรวจสอบและย้อนคืน มีรายงานว่าพบ properties ในสี่ CRTC แต่ยังไม่ยืนยัน atomic commit</desc>
+<defs>
+<marker id="control" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#9CBBFF"/></marker>
+<marker id="media" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#55DEC1"/></marker>
+</defs>
+<rect width="1440" height="1000" rx="18" fill="#0B1220"/>
+<text x="48" y="70" font-family="Noto Sans Thai, Noto Sans, Leelawadee UI, Tahoma, sans-serif" font-size="38" font-weight="700" fill="#EEF3FB" text-anchor="start">การจัดการสีหน้าจอ</text>
+<text x="48" y="116" font-family="Noto Sans Thai, Noto Sans, Leelawadee UI, Tahoma, sans-serif" font-size="24" font-weight="400" fill="#AFBED1" text-anchor="start">แผนระยะที่ 1 • Mutter 42.9 + DRM/KMS atomic CRTC CTM</text>
+<rect x="48" y="164" width="308" height="148" rx="14" fill="#131E30" stroke="#9CBBFF" stroke-width="2"/>
+<text x="72" y="206" font-family="Noto Sans Thai, Noto Sans, Leelawadee UI, Tahoma, sans-serif" font-size="26" font-weight="700" fill="#EEF3FB" text-anchor="start">แอป Desktop / CLI</text>
+<text x="72" y="248" font-family="Noto Sans Thai, Noto Sans, Leelawadee UI, Tahoma, sans-serif" font-size="22" font-weight="400" fill="#AFBED1" text-anchor="start">คำขอตามจอ</text>
+<text x="72" y="285" font-family="Noto Sans Thai, Noto Sans, Leelawadee UI, Tahoma, sans-serif" font-size="22" font-weight="400" fill="#9CBBFF" text-anchor="start">Session D-Bus</text>
+<rect x="456" y="164" width="936" height="148" rx="14" fill="#131E30" stroke="#9CBBFF" stroke-width="2"/>
+<text x="484" y="206" font-family="Noto Sans Thai, Noto Sans, Leelawadee UI, Tahoma, sans-serif" font-size="26" font-weight="700" fill="#EEF3FB" text-anchor="start">Mutter 42.9 ที่วางแผน patch</text>
+<text x="484" y="248" font-family="Noto Sans Thai, Noto Sans, Leelawadee UI, Tahoma, sans-serif" font-size="22" font-weight="400" fill="#AFBED1" text-anchor="start">จัดการ DRM/KMS atomic จากจุดเดียว</text>
+<text x="484" y="285" font-family="Noto Sans Thai, Noto Sans, Leelawadee UI, Tahoma, sans-serif" font-size="22" font-weight="400" fill="#AFBED1" text-anchor="start">รักษา calibration และ Night Light ในระบบสีเดียวกัน</text>
+<path d="M366 238 H446" fill="none" stroke="#9CBBFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" marker-end="url(#control)"/>
+<path d="M924 312 V352" fill="none" stroke="#9CBBFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" marker-end="url(#control)"/>
+<rect x="48" y="362" width="1344" height="120" rx="14" fill="#131E30" stroke="#9CBBFF" stroke-width="2"/>
+<text x="72" y="405" font-family="Noto Sans Thai, Noto Sans, Leelawadee UI, Tahoma, sans-serif" font-size="26" font-weight="700" fill="#EEF3FB" text-anchor="start">ตรวจ capability → TEST_ONLY → Commit → ยืนยันหรือย้อนคืน</text>
+<text x="72" y="449" font-family="Noto Sans Thai, Noto Sans, Leelawadee UI, Tahoma, sans-serif" font-size="22" font-weight="400" fill="#AFBED1" text-anchor="start">รอยืนยันก่อนบันทึกถาวร และย้อนคืนตาม baseline ล่าสุดของ compositor</text>
+<text x="48" y="542" font-family="Noto Sans Thai, Noto Sans, Leelawadee UI, Tahoma, sans-serif" font-size="25" font-weight="700" fill="#EEF3FB" text-anchor="start">เส้นทางสีเชิงตรรกะ แยกตาม CRTC ที่ใช้งาน</text>
+<rect x="48" y="576" width="264" height="168" rx="14" fill="#131E30" stroke="#55DEC1" stroke-width="2"/>
+<rect x="374" y="576" width="330" height="168" rx="14" fill="#131E30" stroke="#55DEC1" stroke-width="2"/>
+<rect x="766" y="576" width="290" height="168" rx="14" fill="#131E30" stroke="#55DEC1" stroke-width="2"/>
+<rect x="1118" y="576" width="274" height="168" rx="14" fill="#131E30" stroke="#55DEC1" stroke-width="2"/>
+<text x="180" y="620" font-family="Noto Sans Thai, Noto Sans, Leelawadee UI, Tahoma, sans-serif" font-size="24" font-weight="700" fill="#EEF3FB" text-anchor="middle">DEGAMMA_LUT</text>
+<text x="180" y="662" font-family="Noto Sans Thai, Noto Sans, Leelawadee UI, Tahoma, sans-serif" font-size="20" font-weight="400" fill="#AFBED1" text-anchor="middle">LUT ของ compositor</text>
+<text x="180" y="705" font-family="Noto Sans Thai, Noto Sans, Leelawadee UI, Tahoma, sans-serif" font-size="22" font-weight="400" fill="#AFBED1" text-anchor="middle">รักษา baseline</text>
+<text x="539" y="620" font-family="Noto Sans Thai, Noto Sans, Leelawadee UI, Tahoma, sans-serif" font-size="26" font-weight="700" fill="#EEF3FB" text-anchor="middle">CTM</text>
+<text x="539" y="662" font-family="Noto Sans Thai, Noto Sans, Leelawadee UI, Tahoma, sans-serif" font-size="21" font-weight="400" fill="#AFBED1" text-anchor="middle">รวมกับ CTM พื้นฐาน</text>
+<text x="539" y="705" font-family="Noto Sans Thai, Noto Sans, Leelawadee UI, Tahoma, sans-serif" font-size="21" font-weight="400" fill="#AFBED1" text-anchor="middle">ตรวจลำดับ transform</text>
+<text x="911" y="620" font-family="Noto Sans Thai, Noto Sans, Leelawadee UI, Tahoma, sans-serif" font-size="24" font-weight="700" fill="#EEF3FB" text-anchor="middle">GAMMA_LUT</text>
+<text x="911" y="662" font-family="Noto Sans Thai, Noto Sans, Leelawadee UI, Tahoma, sans-serif" font-size="20" font-weight="400" fill="#AFBED1" text-anchor="middle">LUT ของ compositor</text>
+<text x="911" y="705" font-family="Noto Sans Thai, Noto Sans, Leelawadee UI, Tahoma, sans-serif" font-size="22" font-weight="400" fill="#AFBED1" text-anchor="middle">รักษา baseline</text>
+<rect x="1146" y="598" width="218" height="82" rx="6" fill="#243B53" stroke="#31415B" stroke-width="2"/>
+<rect x="1155" y="607" width="200" height="63" rx="2" fill="#142433" stroke="#31415B" stroke-width="2"/>
+<path d="M1255 680 V694 M1219 694 H1291" fill="none" stroke="#55DEC1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1255" y="727" font-family="Noto Sans Thai, Noto Sans, Leelawadee UI, Tahoma, sans-serif" font-size="21" font-weight="400" fill="#EEF3FB" text-anchor="middle">ภาพออกตามจอ</text>
+<path d="M320 660 H364" fill="none" stroke="#55DEC1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#media)"/>
+<path d="M712 660 H756" fill="none" stroke="#55DEC1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#media)"/>
+<path d="M1064 660 H1108" fill="none" stroke="#55DEC1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#media)"/>
+<rect x="48" y="788" width="844" height="132" rx="14" fill="#131E30" stroke="#31415B" stroke-width="2"/>
+<text x="72" y="830" font-family="Noto Sans Thai, Noto Sans, Leelawadee UI, Tahoma, sans-serif" font-size="24" font-weight="700" fill="#EEF3FB" text-anchor="start">เก็บ state ตามจอ แล้วหา CRTC ใหม่เมื่อ topology เปลี่ยน</text>
+<text x="72" y="875" font-family="Noto Sans Thai, Noto Sans, Leelawadee UI, Tahoma, sans-serif" font-size="22" font-weight="400" fill="#AFBED1" text-anchor="start">ตรวจใหม่เมื่อเสียบจอ ปลุกเครื่อง หรือเปลี่ยน topology</text>
+<rect x="916" y="788" width="476" height="132" rx="14" fill="#131E30" stroke="#F29AB0" stroke-width="2"/>
+<text x="940" y="826" font-family="Noto Sans Thai, Noto Sans, Leelawadee UI, Tahoma, sans-serif" font-size="24" font-weight="700" fill="#F29AB0" text-anchor="start">ขอบเขตหลักฐาน</text>
+<text x="940" y="865" font-family="Noto Sans Thai, Noto Sans, Leelawadee UI, Tahoma, sans-serif" font-size="21" font-weight="400" fill="#AFBED1" text-anchor="start">รายงาน properties ใน 4 CRTCs</text>
+<text x="940" y="901" font-family="Noto Sans Thai, Noto Sans, Leelawadee UI, Tahoma, sans-serif" font-size="21" font-weight="400" fill="#AFBED1" text-anchor="start">ยังไม่ยืนยัน atomic commit</text>
+<path d="M48 962 H98" fill="none" stroke="#9CBBFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/>
+<text x="114" y="969" font-family="Noto Sans Thai, Noto Sans, Leelawadee UI, Tahoma, sans-serif" font-size="20" font-weight="400" fill="#AFBED1" text-anchor="start">คำสั่งควบคุม</text>
+<path d="M302 962 H352" fill="none" stroke="#55DEC1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="368" y="969" font-family="Noto Sans Thai, Noto Sans, Leelawadee UI, Tahoma, sans-serif" font-size="20" font-weight="400" fill="#AFBED1" text-anchor="start">เส้นทางสี</text>
+<text x="1392" y="969" font-family="Noto Sans Thai, Noto Sans, Leelawadee UI, Tahoma, sans-serif" font-size="20" font-weight="400" fill="#AFBED1" text-anchor="end">ภาพแสดงแผนการทำงาน</text>
+</svg>

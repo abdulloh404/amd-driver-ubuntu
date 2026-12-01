@@ -1,0 +1,43 @@
+# AMD Driver Ubuntu
+
+[ภาษาไทย](README.th.md)
+
+AMD Driver Ubuntu is a planned control center for AMD GPUs on Ubuntu. It works with the system AMDGPU kernel driver. The first milestone is an independent saturation setting for each supported display on GNOME Wayland.
+
+**Phase 1 prototype.** The initial target is Ubuntu 22.04, GNOME Wayland, and Mutter 42.9, starting from Ubuntu package `42.9-0ubuntu9` to match the ScreenVeil integration baseline.
+
+![Planned display color path from desktop or CLI through Mutter and DRM/KMS to a monitor](docs/images/display-color-pipeline.svg)
+
+## Phase 1
+
+- Adjust, preview, confirm, and reset saturation per supported monitor.
+- Use Mutter's native DRM/KMS atomic path and the CRTC color transformation matrix (CTM).
+- Preserve the desktop's calibration and Night Light. Disable saturation for a configuration if the compatible color path cannot be established.
+- Keep color and ScreenVeil capture changes in separate patches that can be built into one matching Mutter package set.
+
+The prototype probes one connected AMDGPU output per CRTC and leaves the desktop’s lookup tables in place. Shared or tiled outputs and CRTCs with a CTM managed elsewhere are unavailable. The 0–150% request range is experimental and each adjustment must pass the kernel probe.
+
+The user's `modetest` output shows `CTM`, `DEGAMMA_LUT`, and `GAMMA_LUT` on four CRTCs. An atomic CTM test-only request, an applied commit, and the visible color result are still unverified.
+
+## Build
+
+The desktop app and CLI use Rust 1.92 or later and GTK 4.6. On Ubuntu 22.04 the GTK development package is `libgtk-4-dev`.
+
+```sh
+make build
+```
+
+To compile the Mutter integration as part of the same build, set `MUTTER_DSC` to the Ubuntu `mutter_42.9-0ubuntu9.dsc` descriptor. Keep its two source archives beside it and have the Ubuntu Mutter build dependencies installed. Set `SCREENVEIL` to a ScreenVeil checkout to apply its patch first. The build works in a fresh directory under `target/` and leaves installed packages intact.
+
+```sh
+make build MUTTER_DSC=/path/to/mutter_42.9-0ubuntu9.dsc SCREENVEIL=/path/to/screen-veil
+```
+
+After signing in to a compatible patched Wayland session, run `target/debug/amd-driver-desktop` or `target/debug/amd-driverctl list`. The CLI also supports `preview MONITOR PERCENT` with interactive confirmation and `reset MONITOR`. Use the current monitor ID returned by `list`.
+
+The service stores confirmed preferences in `$XDG_CONFIG_HOME/amd-driver-ubuntu/display-color.ini`. To disable the service and automatic reapplication for the next GNOME session, create the file `disable-display-color` in the same directory before signing in. If `XDG_CONFIG_HOME` is unset, the directory is under `~/.config`.
+
+## Design documents
+
+- [Phase 1 design, evidence, validation, and rollback](docs/phase-1-display-color.md)
+- [Control center architecture](docs/architecture.md), with future module boundaries for GPU monitoring, GPU tuning, fan control, and gaming profiles
