@@ -6,7 +6,7 @@ AMD Driver Ubuntu is a planned control center for AMD GPUs on Ubuntu. It works w
 
 **Phase 1 prototype.** The initial target is Ubuntu 22.04, GNOME Wayland, and Mutter 42.9, starting from Ubuntu package `42.9-0ubuntu9` to match the ScreenVeil integration baseline.
 
-![Planned display color path from desktop or CLI through Mutter and DRM/KMS to a monitor](docs/images/display-color-pipeline.svg)
+![Planned display color path from desktop or CLI through Mutter and DRM/KMS to a monitor](documents/images/display-color-pipeline.svg)
 
 ## Phase 1
 
@@ -33,11 +33,25 @@ To compile the Mutter integration as part of the same build, set `MUTTER_DSC` to
 make build MUTTER_DSC=/path/to/mutter_42.9-0ubuntu9.dsc SCREENVEIL=/path/to/screen-veil
 ```
 
+### Build packages for Display P1
+
+Build the desktop and CLI and a matched Mutter package set in one command.
+
+```sh
+make build MUTTER_PACKAGE=1 \
+  MUTTER_DSC=/path/to/mutter_42.9-0ubuntu9.dsc \
+  SCREENVEIL=/path/to/screen-veil
+```
+
+The build writes four matching `.deb` files under `target/mutter-packages/` and prints their directory. Use `mutter`, `mutter-common`, `libmutter-10-0`, and `gir1.2-mutter-10` from the same build. To build a set with only the Display Color patch, omit `SCREENVEIL`.
+
+Before installing on the test machine, keep a known-good set of all four packages available from a text console. Install the four packages from the selected build together using APT. If GNOME fails to start, restore the known-good set from the text console. [ScreenVeil package recovery procedure](https://github.com/abdulloh404/screen-veil/blob/2d14f185f8151ad1e936ebf8ec50e5ef0b5f0aca/mutter/README.md#back-up-and-restore-ubuntu-packages)
+
 After signing in to a compatible patched Wayland session, run `target/debug/amd-driver-desktop` or `target/debug/amd-driverctl list`. The CLI also supports `preview MONITOR PERCENT` with interactive confirmation and `reset MONITOR`. Use the current monitor ID returned by `list`.
 
 The service stores confirmed preferences in `$XDG_CONFIG_HOME/amd-driver-ubuntu/display-color.ini`. To disable the service and automatic reapplication for the next GNOME session, create the file `disable-display-color` in the same directory before signing in. If `XDG_CONFIG_HOME` is unset, the directory is under `~/.config`.
 
 ## Design documents
 
-- [Phase 1 design, evidence, validation, and rollback](docs/phase-1-display-color.md)
-- [Control center architecture](docs/architecture.md), with future module boundaries for GPU monitoring, GPU tuning, fan control, and gaming profiles
+- [Phase 1 design, evidence, validation, and rollback](documents/phase-1-display-color.md)
+- [Control center architecture](documents/architecture.md), with future module boundaries for GPU monitoring, GPU tuning, fan control, and gaming profiles

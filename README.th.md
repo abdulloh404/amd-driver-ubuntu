@@ -6,7 +6,7 @@ AMD Driver Ubuntu เป็นโครงการออกแบบศูน�
 
 **ต้นแบบระยะที่ 1** เป้าหมายเริ่มต้นคือ Ubuntu 22.04, GNOME Wayland และ Mutter 42.9 โดยใช้แพ็กเกจ Ubuntu รุ่น `42.9-0ubuntu9` เป็นฐานเดียวกับ ScreenVeil
 
-![เส้นทางปรับสีตามแผน จากแอปหรือ CLI ผ่าน Mutter และ DRM/KMS ไปยังจอภาพ](docs/images/display-color-pipeline.th.svg)
+![เส้นทางปรับสีตามแผน จากแอปหรือ CLI ผ่าน Mutter และ DRM/KMS ไปยังจอภาพ](documents/images/display-color-pipeline.th.svg)
 
 ## ระยะที่ 1
 
@@ -33,11 +33,25 @@ make build
 make build MUTTER_DSC=/path/to/mutter_42.9-0ubuntu9.dsc SCREENVEIL=/path/to/screen-veil
 ```
 
+### สร้างแพ็กเกจสำหรับทดสอบ Display P1
+
+สร้างแอป CLI และชุดแพ็กเกจ Mutter ที่ใช้เลขรุ่นตรงกันได้ในคำสั่งเดียว
+
+```sh
+make build MUTTER_PACKAGE=1 \
+  MUTTER_DSC=/path/to/mutter_42.9-0ubuntu9.dsc \
+  SCREENVEIL=/path/to/screen-veil
+```
+
+เมื่อ build เสร็จ ระบบจะแจ้งตำแหน่งไฟล์ `.deb` ทั้งสี่ใต้ `target/mutter-packages/` ใช้ `mutter`, `mutter-common`, `libmutter-10-0` และ `gir1.2-mutter-10` จากผล build ชุดเดียวกัน หากต้องการชุดที่มีเฉพาะแพตช์ Display Color ให้เอา `SCREENVEIL` ออกจากคำสั่ง
+
+ก่อนติดตั้งบนเครื่องทดสอบ ให้เก็บแพ็กเกจทั้งสี่ของชุดเดิมที่ใช้งานได้ไว้ในที่ที่เข้าถึงได้จาก text console ติดตั้งแพ็กเกจใหม่ทั้งสี่พร้อมกันผ่าน APT หาก GNOME เริ่มไม่ได้ ให้เข้า text console แล้วคืนแพ็กเกจทั้งชุด [วิธีกู้คืนแพ็กเกจของ ScreenVeil](https://github.com/abdulloh404/screen-veil/blob/2d14f185f8151ad1e936ebf8ec50e5ef0b5f0aca/mutter/README.md#back-up-and-restore-ubuntu-packages)
+
 เมื่อเข้าสู่ Wayland session ที่ใช้ Mutter พร้อมแพตช์ที่รองรับ ให้เรียก `target/debug/amd-driver-desktop` หรือ `target/debug/amd-driverctl list` ส่วน CLI ใช้ `preview MONITOR PERCENT` เพื่อดูตัวอย่างและยืนยันในเทอร์มินัล หรือใช้ `reset MONITOR` เพื่อคืนค่าพื้นฐาน ใช้ ID ของจอจากผล `list` ล่าสุด
 
 บริการเก็บค่าที่ยืนยันแล้วใน `$XDG_CONFIG_HOME/amd-driver-ubuntu/display-color.ini` หากต้องการปิดบริการและการใช้ค่าที่บันทึกไว้อัตโนมัติใน GNOME session ถัดไป ให้สร้างไฟล์ `disable-display-color` ในไดเรกทอรีเดียวกันก่อนเข้าสู่ระบบ ถ้าไม่ได้ตั้ง `XDG_CONFIG_HOME` ให้ใช้ไดเรกทอรีใต้ `~/.config`
 
 ## เอกสารออกแบบ
 
-- [แผนระยะที่ 1 หลักฐาน วิธีตรวจสอบ และการย้อนกลับ](docs/phase-1-display-color.th.md)
-- [สถาปัตยกรรมศูนย์ควบคุม](docs/architecture.th.md) พร้อมขอบเขตสำหรับโมดูลติดตาม GPU, ปรับแต่ง GPU, ควบคุมพัดลม และโปรไฟล์เกมในอนาคต
+- [แผนระยะที่ 1 หลักฐาน วิธีตรวจสอบ และการย้อนกลับ](documents/phase-1-display-color.th.md)
+- [สถาปัตยกรรมศูนย์ควบคุม](documents/architecture.th.md) พร้อมขอบเขตสำหรับโมดูลติดตาม GPU, ปรับแต่ง GPU, ควบคุมพัดลม และโปรไฟล์เกมในอนาคต

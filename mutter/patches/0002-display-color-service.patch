@@ -18,7 +18,7 @@ diff --git a/src/backends/native/meta-amd-display-color.c b/src/backends/native/
 new file mode 100644
 --- /dev/null
 +++ b/src/backends/native/meta-amd-display-color.c
-@@ -0,0 +1,980 @@
+@@ -0,0 +1,993 @@
 +#include "config.h"
 +
 +#include "backends/native/meta-amd-display-color.h"
@@ -494,8 +494,18 @@ new file mode 100644
 +  return NULL;
 +}
 +
++static gboolean
++is_kms_access_unavailable (const GError *error)
++{
++  return g_error_matches (error, G_IO_ERROR, G_IO_ERROR_PERMISSION_DENIED) ||
++         g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CLOSED) ||
++         g_error_matches (error, G_IO_ERROR, G_IO_ERROR_NOT_CONNECTED) ||
++         g_error_matches (error, G_IO_ERROR, G_IO_ERROR_BUSY);
++}
++
 +static void
-+restore_baseline (MetaAmdDisplayColor *service)
++restore_baseline (MetaAmdDisplayColor *service,
++                  gboolean             pausing)
 +{
 +  guint i;
 +
@@ -510,7 +520,7 @@ new file mode 100644
 +
 +      if (meta_amd_color_kms_set (entry->monitor, DEFAULT_SATURATION, &error))
 +        entry->effective = DEFAULT_SATURATION;
-+      else
++      else if (!pausing || !is_kms_access_unavailable (error))
 +        {
 +          service->degraded = TRUE;
 +          g_warning ("Could not restore AMD display color baseline: %s", error->message);
@@ -530,7 +540,7 @@ new file mode 100644
 +    }
 +
 +  entry->service->degraded = TRUE;
-+  restore_baseline (entry->service);
++  restore_baseline (entry->service, FALSE);
 +  return FALSE;
 +}
 +
@@ -902,7 +912,7 @@ new file mode 100644
 +  service->owns_name = FALSE;
 +  if (was_active)
 +    {
-+      restore_baseline (service);
++      restore_baseline (service, FALSE);
 +      rebuild_monitors (service, FALSE);
 +    }
 +
@@ -958,7 +968,7 @@ new file mode 100644
 +meta_amd_display_color_free (MetaAmdDisplayColor *service)
 +{
 +  if (service->owns_name)
-+    restore_baseline (service);
++    restore_baseline (service, FALSE);
 +  service->owns_name = FALSE;
 +
 +  g_clear_handle_id (&service->probe_source_id, g_source_remove);
@@ -981,6 +991,9 @@ new file mode 100644
 +  if (!service || service->session_active == active)
 +    return;
 +
++  // คืนค่าขณะ KMS ยังอนุญาตให้เขียน หากสิทธิ์ถูกถอนแล้ว KMS จะจัดการ CTM ตอน resume
++  if (!active && service->owns_name)
++    restore_baseline (service, TRUE);
 +  service->session_active = active;
 +  rebuild_monitors (service, TRUE);
 +}
@@ -993,7 +1006,7 @@ new file mode 100644
 +    return;
 +
 +  if (suspending && service->owns_name)
-+    restore_baseline (service);
++    restore_baseline (service, FALSE);
 +  service->suspending = suspending;
 +  rebuild_monitors (service, TRUE);
 +  if (!suspending)

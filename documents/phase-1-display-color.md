@@ -28,6 +28,8 @@ Upstream Mutter 42.9 recognizes `GAMMA_LUT` in its native CRTC property table an
 - Re-resolve the mapping and re-probe after hotplug, mode changes, suspend/resume, or compositor restart. Reapply saved intent only when the match and probe are valid. Shared-CRTC displays can only use one effective transform. Validate tiled monitors across all member CRTCs or leave them unsupported. Atomicity is scoped to one DRM device.
 - If the real commit is rejected, report failure and leave the saved setting intact. If a rollback fails or completion is uncertain, suspend further edits, report the degraded state, and attempt baseline recovery through Mutter. Provide a way to disable persisted saturation for the next login. Keep offline package recovery available for compositor startup failures.
 
+Mutter tracks which CTM blobs it owns while it runs. After an abrupt compositor exit, a transform can remain active and the next session can report it as externally managed. If the effect survives a new session, reboot the test machine to reset KMS. Use the known-good package set first if the compositor fails to start.
+
 ## Validation before release
 
 | Gate | What to demonstrate |
