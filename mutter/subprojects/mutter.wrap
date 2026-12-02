@@ -1,0 +1,6 @@
+[wrap-git]
+directory = mutter
+url = https://github.com/abdulloh404/mutter.git
+# Pinned from ubuntu/42.9-0ubuntu9-base.
+revision = 559c55bd76adb14d4dc1116c5c73cf07c2f02bba
+depth = 1

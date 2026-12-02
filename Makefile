@@ -1,19 +1,18 @@
-.PHONY: build clients mutter-build mutter-package
-
-export MUTTER_DSC SCREENVEIL
+.PHONY: build clients run mutter-build mutter-package
 
 build: clients
 ifeq ($(strip $(MUTTER_PACKAGE)),1)
 build: mutter-package
-else ifneq ($(strip $(MUTTER_DSC)),)
-build: mutter-build
 endif
 
 clients:
 	cargo build --locked
 
+run:
+	cargo run --locked --bin amd-driver-desktop
+
 mutter-build:
-	@sh mutter/build.sh compile "$$MUTTER_DSC" "$$SCREENVEIL"
+	@sh mutter/build.sh compile
 
 mutter-package:
-	@sh mutter/build.sh package "$$MUTTER_DSC" "$$SCREENVEIL"
+	@sh mutter/build.sh package

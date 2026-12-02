@@ -2,30 +2,54 @@
 set -eu
 
 mode=$1
-descriptor=$2
-screenveil=$3
 project=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
-stock_version=42.9-0ubuntu9
+fork_version=42.9-0ubuntu9-base
+checkout=$project/mutter/subprojects/mutter
+wrap=$project/mutter/subprojects/mutter.wrap
+revision=$(sed -n 's/^revision = //p' "$wrap")
+url=$(sed -n 's/^url = //p' "$wrap")
 
-if [ ! -f "$descriptor" ]; then
-    printf '%s\n' 'Set MUTTER_DSC to the Ubuntu mutter_42.9-0ubuntu9.dsc source descriptor.' >&2
+case "$revision" in
+    *[!0-9a-f]*) revision= ;;
+esac
+if [ "${#revision}" -ne 40 ] || [ -z "$url" ]; then
+    printf '%s\n' 'The Mutter wrap must specify a repository URL and a full commit SHA.' >&2
     exit 2
 fi
-descriptor=$(realpath -- "$descriptor")
 
 prepare_source() {
-    dpkg-source -x "$descriptor" "$1"
+    mkdir -- "$1"
+    (
+        exec 9>>"$project/target/.mutter-fetch.lock"
+        flock 9
+        if [ ! -e "$checkout" ] && [ ! -L "$checkout" ]; then
+            meson subprojects download --sourcedir "$project/mutter" mutter
+        fi
+        if [ -L "$checkout" ] || [ -L "$checkout/.git" ] || [ ! -d "$checkout/.git" ] ||
+            [ "$(git -C "$checkout" config --local --get remote.origin.url)" != "$url" ]; then
+            printf 'Expected the Meson Mutter checkout of %s at %s.\n' "$url" "$checkout" >&2
+            exit 1
+        fi
+        if ! git -C "$checkout" cat-file -e "$revision^{commit}" 2>/dev/null; then
+            git -C "$checkout" fetch --depth=1 --no-tags origin "$revision"
+        fi
+        if [ "$(git -C "$checkout" rev-parse --verify "$revision^{commit}")" != "$revision" ]; then
+            printf 'Expected Mutter commit %s.\n' "$revision" >&2
+            exit 1
+        fi
+        git -C "$checkout" archive --format=tar --output="$work/fork.tar" "$revision"
+    )
+    tar -xf "$work/fork.tar" -C "$1"
+    rm -- "$work/fork.tar"
+
     actual=$(dpkg-parsechangelog -l "$1/debian/changelog" -S Version)
-    if [ "$actual" != "$stock_version" ]; then
-        printf 'Expected Mutter source version %s, got %s.\n' "$stock_version" "$actual" >&2
+    if [ "$actual" != "$fork_version" ]; then
+        printf 'Expected Mutter fork version %s, got %s at %s.\n' \
+            "$fork_version" "$actual" "$revision" >&2
         return 1
     fi
-    if [ -n "$screenveil" ]; then
-        sh "$screenveil/mutter/apply.sh" "$1"
-    fi
-    for change in "$project"/mutter/patches/*.patch; do
-        patch --directory "$1" --strip 1 --batch --forward --fuzz 0 --input "$change"
-    done
+    printf 'Preparing Mutter %s from commit %s.\n' "$fork_version" "$revision"
+    dpkg-source --before-build "$1"
 }
 
 if [ "$mode" = compile ]; then
@@ -43,20 +67,12 @@ if [ "$mode" != package ]; then
     exit 2
 fi
 
-suffix=amdcolor1
-source_hash=$(sha256sum <"$descriptor")
-amd_inputs=$(cd -- "$project" && sha256sum mutter/build.sh mutter/patches/*.patch)
-screenveil_inputs=
-if [ -n "$screenveil" ]; then
-    suffix=screenveil+$suffix
-    screenveil_inputs=$(
-        cd -- "$screenveil/mutter" &&
-        sha256sum apply.sh patches/*.patch native/meta-screenveil.c native/meta-screenveil.h \
-            native/screenveil-bridge.cpp native/screenveil-bridge.h native/screenveil-rules.hpp
-    )
-fi
-fingerprint=$(printf '%s\n' "$source_hash" "$amd_inputs" "$screenveil_inputs" | sha256sum)
-version=$stock_version+$suffix.$(printf '%.12s' "$fingerprint")
+build_inputs=$(
+    cd -- "$project" &&
+    sha256sum mutter/build.sh mutter/meson.build mutter/subprojects/mutter.wrap
+)
+fingerprint=$(printf '%s\n' "$revision" "$build_inputs" | sha256sum)
+version=$fork_version+amdcolor1.$(printf '%.12s' "$fingerprint")
 architecture=$(dpkg --print-architecture)
 destination=$project/target/mutter-packages
 output=$destination/${version}_$architecture
@@ -100,22 +116,14 @@ prepare_source "$work/source"
     cd -- "$work/source"
     {
         printf 'mutter (%s) jammy; urgency=medium\n\n' "$version"
-        printf '  * Apply the AMD Driver Ubuntu display color patches.\n'
-        if [ -n "$screenveil" ]; then
-            printf '  * Include the ScreenVeil monitor capture patches.\n'
-        fi
+        printf '  * Package the shared Mutter fork with Display Color and ScreenVeil.\n'
         printf '\n -- AMD Driver Ubuntu <amd-driver-ubuntu@localhost>  %s\n\n' "$(date -R)"
         cat debian/changelog
     } >debian/changelog.amd-color
     mv -- debian/changelog.amd-color debian/changelog
 
-    if [ -n "$screenveil" ]; then
-        grep -q '^ clutter_stage_set_key_focus@Base ' debian/libmutter-10-0.symbols
-        sed -i "/^ clutter_stage_set_key_focus@Base /i\\ clutter_stage_set_capture_actor_filter@Base $version" \
-            debian/libmutter-10-0.symbols
-    fi
-
-    DEB_BUILD_OPTIONS="${DEB_BUILD_OPTIONS:+$DEB_BUILD_OPTIONS }nocheck" dpkg-buildpackage -b -us -uc
+    DEB_BUILD_OPTIONS="${DEB_BUILD_OPTIONS:+$DEB_BUILD_OPTIONS }nocheck" \
+        dpkg-buildpackage -b -us -uc --source-option=--no-unapply-patches
 )
 
 if ! verify_packages "$work"; then
