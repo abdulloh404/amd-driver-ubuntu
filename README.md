@@ -45,6 +45,8 @@ The build writes four matching `.deb` files under `target/mutter-packages/` and 
 
 Before installing on the test machine, keep a known-good set of all four packages available from a text console. Install the four packages from the selected build together using APT. If GNOME fails to start, restore the known-good set from the text console. [ScreenVeil package recovery procedure](https://github.com/abdulloh404/screen-veil/blob/2d14f185f8151ad1e936ebf8ec50e5ef0b5f0aca/mutter/README.md#back-up-and-restore-ubuntu-packages)
 
+Run `make install` to build and install the desktop app and CLI for the current user. The binaries go to `~/.local/bin` and the **AMD Driver Ubuntu** launcher goes to `$XDG_DATA_HOME/applications` (default `~/.local/share/applications`).
+
 After signing in to a Wayland session with a compatible Display Color Mutter build, run `make run` to open the desktop app or `target/debug/amd-driverctl list`. The CLI also supports `preview MONITOR PERCENT` with interactive confirmation and `reset MONITOR`. Use the current monitor ID returned by `list`.
 
 The service stores confirmed preferences in `$XDG_CONFIG_HOME/amd-driver-ubuntu/display-color.ini`. To disable the service and automatic reapplication for the next GNOME session, create the file `disable-display-color` in the same directory before signing in. If `XDG_CONFIG_HOME` is unset, the directory is under `~/.config`.

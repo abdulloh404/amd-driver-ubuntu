@@ -1,4 +1,6 @@
-.PHONY: build clients run mutter-build mutter-package
+TARGET_DIR ?= $(or $(CARGO_TARGET_DIR),target)
+
+.PHONY: build clients run install mutter-build mutter-package
 
 build: clients
 ifeq ($(strip $(MUTTER_PACKAGE)),1)
@@ -10,6 +12,10 @@ clients:
 
 run:
 	cargo run --locked --bin amd-driver-desktop
+
+install:
+	cargo build --locked --release --bins --target-dir "$(TARGET_DIR)"
+	@sh scripts/install.sh "$(TARGET_DIR)/release" data/io.github.abdulloh404.AmdDriverUbuntu.desktop
 
 mutter-build:
 	@sh mutter/build.sh compile

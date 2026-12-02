@@ -45,6 +45,8 @@ make build MUTTER_PACKAGE=1
 
 ก่อนติดตั้งบนเครื่องทดสอบ ให้เก็บแพ็กเกจทั้งสี่ของชุดเดิมที่ใช้งานได้ไว้ในที่ที่เข้าถึงได้จาก text console ติดตั้งแพ็กเกจใหม่ทั้งสี่พร้อมกันผ่าน APT หาก GNOME เริ่มไม่ได้ ให้เข้า text console แล้วคืนแพ็กเกจทั้งชุด [วิธีกู้คืนแพ็กเกจของ ScreenVeil](https://github.com/abdulloh404/screen-veil/blob/2d14f185f8151ad1e936ebf8ec50e5ef0b5f0aca/mutter/README.md#back-up-and-restore-ubuntu-packages)
 
+ใช้ `make install` เพื่อ build และติดตั้งแอปเดสก์ท็อปกับ CLI สำหรับผู้ใช้ปัจจุบัน ไบนารีจะอยู่ที่ `~/.local/bin` และตัวเปิด **AMD Driver Ubuntu** จะอยู่ที่ `$XDG_DATA_HOME/applications` (ค่าเริ่มต้น `~/.local/share/applications`)
+
 เมื่อเข้าสู่ Wayland session ที่ใช้ Mutter รุ่นที่รองรับการปรับสีจอ ใช้ `make run` เพื่อเปิดแอปเดสก์ท็อป หรือเรียก `target/debug/amd-driverctl list` ส่วน CLI ใช้ `preview MONITOR PERCENT` เพื่อดูตัวอย่างและยืนยันในเทอร์มินัล หรือใช้ `reset MONITOR` เพื่อคืนค่าพื้นฐาน ใช้ ID ของจอจากผล `list` ล่าสุด
 
 บริการเก็บค่าที่ยืนยันแล้วใน `$XDG_CONFIG_HOME/amd-driver-ubuntu/display-color.ini` หากต้องการปิดบริการและการใช้ค่าที่บันทึกไว้อัตโนมัติใน GNOME session ถัดไป ให้สร้างไฟล์ `disable-display-color` ในไดเรกทอรีเดียวกันก่อนเข้าสู่ระบบ ถ้าไม่ได้ตั้ง `XDG_CONFIG_HOME` ให้ใช้ไดเรกทอรีใต้ `~/.config`

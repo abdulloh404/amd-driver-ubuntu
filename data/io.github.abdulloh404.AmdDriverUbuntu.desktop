@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=AMD Driver Ubuntu
+Comment=Adjust display saturation on AMD GPUs
+Comment[th]=ปรับความอิ่มตัวของสีจอบน AMD GPU
+Exec=amd-driver-desktop
+Icon=video-display
+Terminal=false
+Categories=Settings;HardwareSettings;
