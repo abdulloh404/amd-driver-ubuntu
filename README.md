@@ -43,7 +43,7 @@ make build MUTTER_PACKAGE=1
 
 The build writes four matching `.deb` files under `target/mutter-packages/` and prints their directory. Use `mutter`, `mutter-common`, `libmutter-10-0`, and `gir1.2-mutter-10` from the same build. Run `make mutter-package` to build just the four Mutter packages.
 
-Before installing on the test machine, keep a known-good set of all four packages available from a text console. Install the four packages from the selected build together using APT. If GNOME fails to start, restore the known-good set from the text console. [ScreenVeil package recovery procedure](https://github.com/abdulloh404/screen-veil/blob/2d14f185f8151ad1e936ebf8ec50e5ef0b5f0aca/mutter/README.md#back-up-and-restore-ubuntu-packages)
+Run `make mutter-install` to build and install the four Mutter packages together using APT. Then sign out and sign in again to load the new Mutter version in your Wayland session. Keep a known-good set of all four packages available from a text console before installing, so you can restore it if GNOME fails to start. [ScreenVeil package recovery procedure](https://github.com/abdulloh404/screen-veil/blob/2d14f185f8151ad1e936ebf8ec50e5ef0b5f0aca/mutter/README.md#back-up-and-restore-ubuntu-packages)
 
 Run `make install` to build and install the desktop app and CLI for the current user. The binaries go to `~/.local/bin` and the **AMD Driver Ubuntu** launcher goes to `$XDG_DATA_HOME/applications` (default `~/.local/share/applications`).
 

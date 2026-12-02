@@ -1,6 +1,6 @@
 TARGET_DIR ?= $(or $(CARGO_TARGET_DIR),target)
 
-.PHONY: build clients run install mutter-build mutter-package
+.PHONY: build clients run install mutter-build mutter-package mutter-install
 
 build: clients
 ifeq ($(strip $(MUTTER_PACKAGE)),1)
@@ -22,3 +22,6 @@ mutter-build:
 
 mutter-package:
 	@sh mutter/build.sh package
+
+mutter-install:
+	@sh mutter/build.sh install

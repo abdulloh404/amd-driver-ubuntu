@@ -62,10 +62,13 @@ if [ "$mode" = compile ]; then
     exit 0
 fi
 
-if [ "$mode" != package ]; then
-    printf 'Unknown Mutter build mode: %s\n' "$mode" >&2
-    exit 2
-fi
+case "$mode" in
+    package|install) ;;
+    *)
+        printf 'Unknown Mutter build mode: %s\n' "$mode" >&2
+        exit 2
+        ;;
+esac
 
 build_inputs=$(
     cd -- "$project" &&
@@ -100,8 +103,19 @@ verify_packages() {
     done
 }
 
+install_packages() {
+    if [ "$mode" = install ]; then
+        set --
+        for package in $runtime_packages; do
+            set -- "$@" "$output/$(archive_name "$package")"
+        done
+        sudo apt-get --no-remove install "$@"
+    fi
+}
+
 if verify_packages "$output"; then
     printf 'Verified Mutter packages already exist in %s.\n' "$output"
+    install_packages
     exit 0
 fi
 
@@ -141,3 +155,4 @@ if ! mv -T -- "$work/runtime" "$output"; then
     verify_packages "$output" || exit 1
 fi
 printf 'Verified Mutter packages in %s.\n' "$output"
+install_packages

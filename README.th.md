@@ -43,7 +43,7 @@ make build MUTTER_PACKAGE=1
 
 เมื่อ build เสร็จ ระบบจะแจ้งตำแหน่งไฟล์ `.deb` ทั้งสี่ใต้ `target/mutter-packages/` ใช้ `mutter`, `mutter-common`, `libmutter-10-0` และ `gir1.2-mutter-10` จากผล build ชุดเดียวกัน ถ้าต้องการ build เฉพาะแพ็กเกจ Mutter ทั้งสี่ ใช้ `make mutter-package`
 
-ก่อนติดตั้งบนเครื่องทดสอบ ให้เก็บแพ็กเกจทั้งสี่ของชุดเดิมที่ใช้งานได้ไว้ในที่ที่เข้าถึงได้จาก text console ติดตั้งแพ็กเกจใหม่ทั้งสี่พร้อมกันผ่าน APT หาก GNOME เริ่มไม่ได้ ให้เข้า text console แล้วคืนแพ็กเกจทั้งชุด [วิธีกู้คืนแพ็กเกจของ ScreenVeil](https://github.com/abdulloh404/screen-veil/blob/2d14f185f8151ad1e936ebf8ec50e5ef0b5f0aca/mutter/README.md#back-up-and-restore-ubuntu-packages)
+ใช้ `make mutter-install` เพื่อ build และติดตั้งแพ็กเกจ Mutter ทั้งสี่พร้อมกันผ่าน APT จากนั้นออกจากระบบแล้วเข้าใหม่เพื่อให้ Wayland session โหลด Mutter รุ่นใหม่ ก่อนติดตั้งให้เก็บแพ็กเกจทั้งสี่ของชุดเดิมที่ใช้งานได้ไว้ในที่ที่เข้าถึงได้จาก text console เพื่อให้คืนแพ็กเกจเดิมได้หาก GNOME เริ่มไม่ได้ [วิธีกู้คืนแพ็กเกจของ ScreenVeil](https://github.com/abdulloh404/screen-veil/blob/2d14f185f8151ad1e936ebf8ec50e5ef0b5f0aca/mutter/README.md#back-up-and-restore-ubuntu-packages)
 
 ใช้ `make install` เพื่อ build และติดตั้งแอปเดสก์ท็อปกับ CLI สำหรับผู้ใช้ปัจจุบัน ไบนารีจะอยู่ที่ `~/.local/bin` และตัวเปิด **AMD Driver Ubuntu** จะอยู่ที่ `$XDG_DATA_HOME/applications` (ค่าเริ่มต้น `~/.local/share/applications`)
 
